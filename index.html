@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Split Text Hover Effect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Split Text Hover Effect</h1>
+    <section class="demo-frame">
+      <div class="preview">
+        <div class="split-text" data-text="SPLIT" tabindex="0" role="button" aria-label="Hover or focus to split the text">SPLIT</div>
+      </div>
+      <div class="code-panel">
+        <div class="code-head"><span>style.css</span><button id="copyCss" type="button">Copy CSS</button></div>
+        <pre><code id="cssCode">.split-text {
+  position: relative;
+  font-size: 6rem;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: transparent;
+  cursor: pointer;
+}
+
+.split-text::before,
+.split-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #ffffff;
+  transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.split-text::before {
+  clip-path: inset(0 0 50% 0);
+}
+
+.split-text::after {
+  clip-path: inset(50% 0 0 0);
+}
+
+.split-text:hover::before {
+  transform: translateY(-15px) skewX(-5deg);
+  color: #ff3b30;
+}
+
+.split-text:hover::after {
+  transform: translateY(15px) skewX(-5deg);
+  color: #007aff;
+}</code></pre>
+      </div>
+    </section>
+    <p class="hint">Hover, focus or tap the word to split its top and bottom halves.</p>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
